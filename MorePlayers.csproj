@@ -1,0 +1,85 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>MorePlayers</AssemblyName>
+    <RootNamespace>MorePlayers</RootNamespace>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <!--
+      Set REPO_PATH to your R.E.P.O. installation directory, e.g.:
+        Windows: C:\Program Files (x86)\Steam\steamapps\common\REPO
+        macOS:   /Users/<you>/Library/Application Support/Steam/steamapps/common/REPO
+      You can override this in a local Directory.Build.props or pass via CLI:
+        dotnet build /p:REPO_PATH="..."
+    -->
+    <REPO_PATH Condition="'$(REPO_PATH)' == ''">C:\Program Files (x86)\Steam\steamapps\common\REPO</REPO_PATH>
+    <BepInExPath>$(REPO_PATH)\BepInEx</BepInExPath>
+    <ManagedPath>$(REPO_PATH)\REPO_Data\Managed</ManagedPath>
+  </PropertyGroup>
+
+  <!-- BepInEx core assemblies -->
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExPath)\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExPath)\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Harmony">
+      <HintPath>$(BepInExPath)\core\BepInEx.Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Game assemblies from REPO_Data/Managed -->
+  <ItemGroup>
+    <!-- Game logic: NetworkConnect, SteamManager, RunManager, etc. -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Photon PUN 2 networking -->
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(ManagedPath)\Photon3Unity3D.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PhotonRealtime">
+      <HintPath>$(ManagedPath)\PhotonRealtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PhotonUnityNetworking">
+      <HintPath>$(ManagedPath)\PhotonUnityNetworking.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Steamworks (Facepunch) -->
+    <Reference Include="Facepunch.Steamworks.Win64">
+      <HintPath>$(ManagedPath)\Facepunch.Steamworks.Win64.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity core -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedPath)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copy output DLL to BepInEx/plugins after build (optional convenience target) -->
+  <Target Name="CopyToBepInEx" AfterTargets="Build" Condition="Exists('$(BepInExPath)\plugins')">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll"
+          DestinationFolder="$(BepInExPath)\plugins"
+          SkipUnchangedFiles="true" />
+    <Message Text="Copied $(AssemblyName).dll to $(BepInExPath)\plugins" Importance="high" />
+  </Target>
+
+</Project>

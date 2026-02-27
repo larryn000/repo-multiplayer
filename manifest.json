@@ -1,0 +1,9 @@
+{
+  "name": "MorePlayers",
+  "version_number": "1.0.2",
+  "website_url": "https://github.com/larryn000/repo-multiplayer",
+  "description": "Expand R.E.P.O. lobby size beyond the default 6-player cap. Configure MaxPlayers via BepInEx config. Fixes the loading screen hang introduced in the July 2025 game update.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2100"
+  ]
+}
